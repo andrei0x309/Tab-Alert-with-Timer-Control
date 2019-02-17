@@ -1,6 +1,7 @@
 {
   "name": "Tab timer alert",
-  "version": "1.1 dev",
+  "version": "1.0.2",
+  "version_name": "1.0.2 - build development",
   "description": "Dev Get alerted when you want to return to a specific tab that you placed a timer on.",
   "permissions": ["activeTab", "declarativeContent", "storage"],
   "options_page": "options.html",
@@ -19,8 +20,13 @@
   },
 
   "web_accessible_resources": [
-    //Loop Sound Per
-    "res/ploop.ogg",
+    //Alert Sounds
+    "res/sounds/1.wav",
+    "res/sounds/2.m4a",
+    "res/sounds/3.ogg",
+    "res/sounds/4.ogg",
+    "res/sounds/5.ogg",
+    "res/sounds/default.wav",
     
     //Javascipt Libs
     "res/via/controller/controller.js",
@@ -31,6 +37,15 @@
     // Service Worker
     "res/exInjectWorker.js",
 
+    // Blinkers as gif
+    "res/blinkers/1.gif",
+    "res/blinkers/2.gif",
+    "res/blinkers/3.gif",
+    "res/blinkers/4.gif",
+    "res/blinkers/5.gif",
+    "res/blinkers/default.gif",
+
+
     // Frames For Blinkers
     // Default
     "res/blinkers/frames/default/frame_0_delay-0.05s.gif",
@@ -40,13 +55,13 @@
     "res/blinkers/frames/default/frame_4_delay-0.05s.gif",
     "res/blinkers/frames/default/frame_5_delay-0.05s.gif",
     // 1
-    "res/blinkers/frames/1/frame_6_delay-0.01s.gif",
     "res/blinkers/frames/1/frame_0_delay-0.01s.gif",
     "res/blinkers/frames/1/frame_1_delay-0.01s.gif",
     "res/blinkers/frames/1/frame_2_delay-0.01s.gif",
     "res/blinkers/frames/1/frame_3_delay-0.01s.gif",
     "res/blinkers/frames/1/frame_4_delay-0.01s.gif",
     "res/blinkers/frames/1/frame_5_delay-0.01s.gif",
+    "res/blinkers/frames/1/frame_6_delay-0.01s.gif",
     // 2
     "res/blinkers/frames/2/frame_0_delay-0.15s.gif",
     "res/blinkers/frames/2/frame_1_delay-0.15s.gif",
@@ -56,11 +71,14 @@
     // 4
     "res/blinkers/frames/4/frame_1_delay-0.6s.gif",
     "res/blinkers/frames/4/frame_0_delay-0.6s.gif",
-
-
-    "res/blinkers/frames/default/frame_0_delay-0.05s.gif",
-    "res/blinkers/frames/default/frame_1_delay-0.05s.gif",
-    "res/blinkers/frames/default/frame_2_delay-0.05s.gif",
+    // 5
+    "res/blinkers/frames/5/frame_0_delay-0.17s.gif",
+    "res/blinkers/frames/5/frame_1_delay-0.17s.gif",
+    "res/blinkers/frames/5/frame_2_delay-0.17s.gif",
+    "res/blinkers/frames/5/frame_3_delay-0.17s.gif",
+    "res/blinkers/frames/5/frame_4_delay-0.17s.gif",
+    "res/blinkers/frames/5/frame_5_delay-0.17s.gif"
+    
 
 
 
@@ -71,5 +89,5 @@
     "48": "images/get_started48.png",
     "128": "images/get_started128.png"
   },
-  "manifest_version": 2
+  "manifest_version": 3
 }

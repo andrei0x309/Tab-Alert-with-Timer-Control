@@ -2,20 +2,138 @@
 <html>
   <head>
     <style>
-      button {
-        height: 30px;
-        width: 30px;
-        outline: none;
-        margin: 10px;
-      }
+  
+/* animations */
+@-webkit-keyframes radio-select {
+  0% {
+    -webkit-transform: scale(0, 0);
+            transform: scale(0, 0);
+  }
+  65% {
+    -webkit-transform: scale(1.1, 1.1);
+            transform: scale(1.1, 1.1);
+  }
+  100% {
+    -webkit-transform: scale(1, 1);
+            transform: scale(1, 1);
+  }
+}
+@keyframes radio-select {
+  0% {
+    -webkit-transform: scale(0, 0);
+            transform: scale(0, 0);
+  }
+  65% {
+    -webkit-transform: scale(1.1, 1.1);
+            transform: scale(1.1, 1.1);
+  }
+  100% {
+    -webkit-transform: scale(1, 1);
+            transform: scale(1, 1);
+  }
+}
+/* styles */
+body {
+  color: #444;
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+}
+
+label {
+  margin: 2em;
+  display: block;
+  position: relative;
+  padding-left: 1.3rem;
+  cursor: pointer;
+}
+
+input {
+  height: 1px;
+  width: 1px;
+  opacity: 0;
+}
+
+.outside {
+  display: inline-block;
+  position: absolute;
+  left: 0;
+  top: 50%;
+  margin-top: -0.65rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border: 2px solid #CCCCCC;
+  border-radius: 50%;
+  box-sizing: border-box;
+  background: #F3F3F3;
+}
+
+.inside {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  -webkit-transform: translate(-50%, -50%);
+          transform: translate(-50%, -50%);
+  display: inline-block;
+  border-radius: 50%;
+  width: 0.68rem;
+  height: 0.68rem;
+  background: #444;
+  left: 3px;
+  top: 3px;
+  -webkit-transform: scale(0, 0);
+          transform: scale(0, 0);
+}
+.no-transforms .inside {
+  left: auto;
+  top: auto;
+  width: 0;
+  height: 0;
+}
+
+input {
+  /*  &:focus, &:active {
+        + .outside {
+          border-color: $almost-black;
+        }
+      }*/
+}
+input:checked + .outside .inside {
+  -webkit-animation: radio-select 0.1s linear;
+          animation: radio-select 0.1s linear;
+  -webkit-transform: scale(1, 1);
+          transform: scale(1, 1);
+}
+.no-transforms input:checked + .outside .inside {
+  width: 0.68rem;
+  height: 0.68rem;
+}
+
+
+
+
     </style>
   </head>
   <body>
-    <div id="buttonDiv">
+   
+    <div class="container">
+      <h3>The alert Blinker that will replace the tab icon?</h3>
+      <label><input type="radio" name="radios" value=""><span class="outside"><span class="inside"></span></span><img width="22rem" src="res/blinkers/default.gif" /></label>
+      
+      <label><input type="radio" name="radios" value=""><span class="outside"><span class="inside"></span></span><img  width="22rem" src="res/blinkers/1.gif" /></label>
+      <label><input type="radio" name="radios" value=""><span class="outside"><span class="inside"></span></span><img  width="22rem" src="res/blinkers/2.gif" /></label>
+      <label><input type="radio" name="radios" value=""><span class="outside"><span class="inside"></span></span><img  width="22rem" src="res/blinkers/3.gif" /></label>
+      <label><input type="radio" name="radios" value=""><span class="outside"><span class="inside"></span></span><img  width="22rem" src="res/blinkers/4.gif" /></label>
+      <label><input type="radio" name="radios" value=""><span class="outside"><span class="inside"></span></span><img  width="22rem" src="res/blinkers/5.gif" /></label>
     </div>
-    <div>
-      <p>Choose a different background color!</p>
-    </div>
+    
+
+
   </body>
   <script src="options.js"></script>
 </html>
