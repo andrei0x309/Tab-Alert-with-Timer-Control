@@ -18,7 +18,7 @@ chrome.runtime.onInstalled.addListener(function() {
       audio: false,                       // 
       audioLoop: false,                  //  
       audioNotification: 'default',     // default or 1, 2, 3, 4, 5
-      defaultAlertTime: 105,           // in seconds
+      defaultAlertTime: 5,           // in seconds
       recurentAlert: true,            //  
       alertTimerTimeLeft: true,      // 
       alertTimeStart: true,         // 
@@ -171,8 +171,8 @@ let getStorage = (async () => {
           break;
           case '4':
           iconAnimInt = setInterval(function() {
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/4/frame_1_delay-0.6s.gif"}, 600);
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/4/frame_0_delay-0.6s.gif"}, 600*2);        
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/4/frame_0_delay-0.6s.gif"}, 600);
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/4/frame_1_delay-0.6s.gif"}, 600*2);        
             }, 1200);  
           break;
           case '5':
@@ -221,7 +221,7 @@ let getStorage = (async () => {
             link.href= extPath +"res/blinkers/frames/3/frame_0_delay-0.1s.gif";  
             break;
           case '4':
-            link.href= extPath +"res/blinkers/frames/4/frame_1_delay-0.6s.gif";  
+            link.href= extPath +"res/blinkers/frames/4/frame_0_delay-0.6s.gif";  
             break;
           case '5':
             link.href= extPath +"res/blinkers/frames/5/frame_0_delay-0.17s.gif";  
@@ -292,6 +292,11 @@ let getStorage = (async () => {
   
   
         clearInterval(iconAnimInt)
+        if(audioInterval !== null || audioInterval !== undefined){
+          clearInterval(audioInterval);
+        }
+        // Close is depreciated but is the easeast way to do some cleanup when the worker will be closed
+        // Also since this is a chrome extension the javascript only needs to be supported by Chrome
         self.close();
   
       }
@@ -362,22 +367,52 @@ var alertTab = function(tabid, bgWorker){
   var removeAlert = function(tabid){
   
       let preExitWorker = function(){
-  
+        
         let animicon = document.getElementById('extalerticon');
-        animicon.parentElement.removeChild(animicon);
+        if(animicon){
+          animicon.parentElement.removeChild(animicon);
+        }
+
+
+       //let checkfavIconUrl = window.location.protocol + "//" + window.location.hostname + ""
+
+       var image = new Image();
+       image.onload = function() {
+           //  FavIcon Exists
+             if( extFoundFavvIcons.length === 0){
+
+               let link=document.createElement('link');
+               link.rel="icon";
+               link.type="image/png";
+               link.href= "/favicon.ico";
+               document.getElementsByTagName('head')[0].appendChild(link);
+ 
+             }
+  
+       }
+
+       image.onerror = function() {
+           // No FavIcon at /favicon.ico
+
+        }
+
+        image.src = "/favicon.ico";
+
         console.log(extFoundFavvIcons);
         for (var i = 0; i < extFoundFavvIcons.length; i++){
           document.getElementsByTagName('head')[0].appendChild(extFoundFavvIcons[i]);
         }
-  
+      
       }
-  
+
+          let cromeCode = 'if( myExWorker !== undefined ) { myExWorker.postMessage({msg:"stop"}); ';
+          cromeCode +=  '('+ preExitWorker.toString() + ')(); }';
+         
           chrome.tabs.executeScript(
             tabid,
             //{code: 'document.body.style.backgroundColor = "' + color + '";'}
      
-            { code: 'if( myExWorker !== undefined ) { myExWorker.postMessage({msg:"stop"}); '+
-                '('+ preExitWorker.toString() + ')(); }',
+            { code:  cromeCode,
                     //'console.log(getFavicon()); '+   
                     //'getFavicon(); ',
                     runAt:"document_end" 

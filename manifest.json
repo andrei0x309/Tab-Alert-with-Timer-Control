@@ -1,9 +1,9 @@
 {
   "name": "Tab timer alert",
-  "version": "1.0.2",
-  "version_name": "1.0.2 - build development",
+  "version": "1.0.3",
+  "version_name": "1.0.3 - build development",
   "description": "Dev Get alerted when you want to return to a specific tab that you placed a timer on.",
-  "permissions": ["activeTab", "declarativeContent", "storage"],
+  "permissions": ["activeTab", "declarativeContent", "storage", "tabs"],
   "options_page": "options.html",
   "background": {
     "scripts": ["background.js"],
@@ -12,10 +12,10 @@
   "page_action": {
     "default_popup": "popup.html",
     "default_icon": {
-      "16": "images/get_started16.png",
-      "32": "images/get_started32.png",
-      "48": "images/get_started48.png",
-      "128": "images/get_started128.png"
+      "16": "images/tabTimerAlert_icon16.png",
+      "32": "images/tabTimerAlert_icon32.png",
+      "48": "images/tabTimerAlert_icon48.png",
+      "128": "images/tabTimerAlert_icon128.png"
     }
   },
 
@@ -78,16 +78,17 @@
     "res/blinkers/frames/5/frame_3_delay-0.17s.gif",
     "res/blinkers/frames/5/frame_4_delay-0.17s.gif",
     "res/blinkers/frames/5/frame_5_delay-0.17s.gif"
-    
-
-
-
 ],
   "icons": {
-    "16": "images/get_started16.png",
-    "32": "images/get_started32.png",
-    "48": "images/get_started48.png",
-    "128": "images/get_started128.png"
+    "16": "images/tabTimerAlert_icon16.png",
+    "32": "images/tabTimerAlert_icon32.png",
+    "48": "images/tabTimerAlert_icon48.png",
+    "128": "images/tabTimerAlert_icon128.png"
   },
   "manifest_version": 3
 }
+
+
+
+
+

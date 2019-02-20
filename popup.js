@@ -4,15 +4,39 @@
 
 'use strict';
 
-let changeColor = document.getElementById('changeColor');
+//let changeColor = document.getElementById('changeColor');
+let bgP = chrome.extension.getBackgroundPage();
+
+
+var input = document.getElementById("popupTimeAlert"),
+    input_val = parseInt(input.value),
+    btn_add = document.getElementById("btnAdd"),
+    btn_remove = document.getElementById("btnRem");
+
+input.value = bgP.window.extOptions.defaultAlertTime;
 
 
 
+btn_add.addEventListener("click", function(){
+  input.value = parseInt(input.value) + 10;
+}); 
+ 
+
+btn_remove.addEventListener("click", function(){
+  if( (parseInt(input.value) - 10) > 0){
+    input.value = parseInt(input.value) - 10;
+  }
+}); 
+ 
+
+
+
+/*
 chrome.storage.sync.get('color', function(data) {
   changeColor.style.backgroundColor = data.color;
   changeColor.setAttribute('value', data.color);
 });
-
+*/
 
 
 //<link rel="icon" type="image/png" href="/image1.png" id="icon"/>  

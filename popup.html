@@ -8,18 +8,185 @@
         */
         outline: none;
       }
+
+
+
+      /* Timer Seconds */
+
+      * {
+  box-sizing: border-box;
+}
+*:focus {
+  outline: none;
+}
+
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: "Roboto", sans-serif;
+  width:28em;
+}
+
+.mainbody{
+  text-align: center;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+  font-family: "Roboto", sans-serif;
+}
+
+/*Code */
+.wrapper {
+  position: relative;
+    height: 4.2em;
+    width: 10em;
+    margin: auto;
+}
+.wrapper:after {
+  content: "seconds";
+    position: absolute;
+    bottom: 0.6em;
+    left: 1em;
+    width: calc(100% - 1.8em);
+    text-align: center;
+}
+
+input {
+    height: 3.2em;
+    background: #FFFFFF;
+    border: 1px solid #E3E3E3;
+    border-radius: 4px 0 0 4px;
+    font-size: 1.3em;
+    color: #434343;
+    text-align: center;
+    width: calc(100% - 3.1em);
+    font-weight: bold;
+    padding-bottom: 1em;
+}
+
+.input-button {
+  position: absolute;
+    height: 2em;
+    width: 2em;
+    border: 1px solid #E3E3E3;
+    color: #E3E3E3;
+    text-align: center;
+    line-height: 1.8em;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+.input-button:hover {
+  background: #FAFAFA;
+}
+.input-button.add {
+  top: 0;
+  right: 1px;
+  border-radius: 0 0.4em 0 0;
+  border-bottom: none;
+}
+.input-button.remove {
+  bottom: 0;
+  right: 1px;
+  border-radius: 0 0 0.4em 0;
+}
+
+/* btns */
+
+.btn {
+  font-size: 1.1em;
+  white-space: nowrap;
+  width: 12em;
+  padding: 0.6em 1.3em;
+  font-family: Open Sans, Helvetica, Arial, sans-serif;
+  line-height: 1.1em;
+  display: inline-block;
+  zoom: 1;
+  color: #fff;
+  text-align: center;
+  position: relative;
+  -webkit-transition: border 0.25s linear, color 0.25s linear,
+    background-color 0.25s linear;
+  transition: border 0.25s linear, color 0.25s linear,
+    background-color 0.25s linear;
+}
+
+.btn.btn-dark-blue {
+  background-color: #237fbc;
+  border-color: #237fbc;
+  -webkit-box-shadow: 0 3px 0 #1a5c87;
+  box-shadow: 0 3px 0 #1a5c87;
+}
+.btn.btn-dark-blue:hover {
+  background-color: #166ea8;
+}
+
+.btn.btn-orange {
+  background-color: #f59e00;
+  border-color: #f59e00;
+  -webkit-box-shadow: 0 3px 0 #b37401;
+  box-shadow: 0 3px 0 #b37401;
+}
+.btn.btn-orange:hover {
+  background-color: #dd9003;
+}
+
+.btn.btn-rouge {
+  background-color: #c0392b;
+  border-color: #c0392b;
+  -webkit-box-shadow: 0 3px 0 #8f2a1f;
+  box-shadow: 0 3px 0 #8f2a1f;
+}
+.btn.btn-rouge:hover {
+  background-color: #ac3420;
+}
+
+/* hr */
+
+hr{
+  border: none;
+    border-top: 1px solid #E3E3E3;
+    margin: 1em;
+}
+
+
+
     </style>
   </head>
   <body>
-    <div>
+    <div class="mainbody">
 
 
+    
+    <h3>Start alerting when you are not on this tab after: </h3>
+    <div class="wrapper">
+      <input id="popupTimeAlert" type="number" value="5" />
+      <span  id="btnAdd" class="input-button add">+</span>
+      <span  id="btnRem" class="input-button remove">-</span>
     </div>
-    <p>Time for alert in seconds <input type="number" value="5"/></p>
-    <button id="changeColor">Start Timer</button>
-    <button id="timerStopButton">Stop Timer</button>
+    <hr />
+
+  
+    <button class="btn btn-dark-blue" id="changeColor">Start Timer on tab</button>
+    <button class="btn btn-rouge" id="timerStopButton">Stop Repeating Timer</button>
     <hr>
-    <button id="extOptions">Extension Settings</button>
+    <button class="btn btn-orange" id="extOptions">Extension Settings</button>
+
+  </div>
+
+
     <script src="popup.js"></script>
   </body>
 </html>
