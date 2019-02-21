@@ -5,6 +5,13 @@
 'use strict';
 
 //let changeColor = document.getElementById('changeColor');
+
+
+
+
+
+
+
 let bgP = chrome.extension.getBackgroundPage();
 
 
@@ -13,8 +20,32 @@ var input = document.getElementById("popupTimeAlert"),
     btn_add = document.getElementById("btnAdd"),
     btn_remove = document.getElementById("btnRem");
 
+let btn_close_alert =  document.getElementById("closeAlertBtn");
+
 input.value = bgP.window.extOptions.defaultAlertTime;
 
+let displayAlert = (type, msg) => {
+  if(type === "error"){
+    document.getElementById("exAlertBox").classList.remove("alert-success");
+    document.getElementById("exAlertBox").classList.add("alert-warning");
+  }else if(type === "success"){
+    document.getElementById("exAlertBox").classList.remove("alert-warning");
+    document.getElementById("exAlertBox").classList.add("alert-success");
+  }
+  
+  document.getElementById("alertMsg").innerHTML = msg;
+  document.getElementById("exAlert").classList.remove("alert-hidden");
+}
+
+
+let closeAlert = () => {
+  document.getElementById("exAlert").classList.add("alert-hidden");
+}
+closeAlert();
+
+btn_close_alert.addEventListener("click", function(){
+  closeAlert();
+}); 
 
 
 btn_add.addEventListener("click", function(){
@@ -25,6 +56,8 @@ btn_add.addEventListener("click", function(){
 btn_remove.addEventListener("click", function(){
   if( (parseInt(input.value) - 10) > 0){
     input.value = parseInt(input.value) - 10;
+  }else{
+    displayAlert('error', "You can't go lower than 5 seconds!");
   }
 }); 
  
@@ -56,62 +89,47 @@ let bgTimerClass = (chrome.extension.getBackgroundPage().timer);
 
 
 
-changeColor.onclick = function(element) {
+timerStartButon.onclick = function(element) {
 
   let bgP = chrome.extension.getBackgroundPage();
-
-  chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+  let inputSeconds = parseInt(input.value);
+  if( inputSeconds >= 5 &&  inputSeconds <= 5000 ){
+    chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
  
-    if( ! bgP.mapTabswithTimer.has(tabs[0].id)) {
+      if( !(bgP.mapStartTimerQueue.has(tabs[0].id)) && !( bgP.mapTabswithTimer.has(tabs[0].id)) ) {
+        bgP.mapStartTimerQueue.set(tabs[0].id, inputSeconds*1000);
 
-      bgP.mapStartTimerQueue.set(tabs[0].id, null);
+        displayAlert('success', "An alert timer has been placed on this tab, alert will triger after "+ inputSeconds +"seconds after you left this tab!");
 
-    }
+      }else{
+      displayAlert('error', "An alert timer was already started on this tab!");
+      }
+    });
+
+  } else{
+    displayAlert('error', "Alert time must be between 5 and 5000 seconds!");
+  }
+
+
+};
+
+
+timerStopButton.onclick = function(element) {
+  let bgP = chrome.extension.getBackgroundPage();
+  chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
+  if( !(bgP.mapStartTimerQueue.has(tabs[0].id)) && !( bgP.mapTabswithTimer.has(tabs[0].id)) ) {
+    displayAlert('error', "There is repeating no alert timer to remove on this tab!");
+  }else{
+    bgP.mapStartTimerQueue.delete(tabs[0].id);
+    bgP.mapTabswithTimer.delete(tabs[0].id);
+    displayAlert('success', "The alert timer and reapting alert timer is stoped!");
+  }
   });
 };
 
 
+extOptions.onclick = function(element) {
 
+  chrome.runtime.openOptionsPage();
 
-
-
-
-
-timerStopButton.onclick = function(element) {
-
-  chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
-    if( chrome.extension.getBackgroundPage().tabsWithTimer.includes(tabs[0].id)) {
-    
-    chrome.extension.getBackgroundPage().tabsWithTimer.splice(chrome.extension.getBackgroundPage().tabsWithTimer.indexOf(tabs[0].id),1);
-
-    let preExitWorker = function(){
-
-      let animicon = document.getElementById('extalerticon');
-      animicon.parentElement.removeChild(animicon);
-      console.log(extFoundFavvIcons);
-      for (var i = 0; i < extFoundFavvIcons.length; i++){
-        document.getElementsByTagName('head')[0].appendChild(extFoundFavvIcons[i]);
-      }
-
-    }
-
-
-
-        chrome.tabs.executeScript(
-          tabs[0].id,
-          //{code: 'document.body.style.backgroundColor = "' + color + '";'}
-   
-          { code: 'myExWorker.postMessage({msg:"stop"});'+
-              '('+ preExitWorker.toString() + ')();',
-                  //'console.log(getFavicon()); '+   
-                  //'getFavicon(); ',
-                  runAt:"document_end" 
-          }
-          );
-      
-
-    }
-
-
-  });
 };

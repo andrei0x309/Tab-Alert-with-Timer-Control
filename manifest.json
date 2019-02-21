@@ -1,7 +1,7 @@
 {
   "name": "Tab timer alert",
-  "version": "1.0.3",
-  "version_name": "1.0.3 - build development",
+  "version": "1.0.4",
+  "version_name": "1.0.4 - build development",
   "description": "Dev Get alerted when you want to return to a specific tab that you placed a timer on.",
   "permissions": ["activeTab", "declarativeContent", "storage", "tabs"],
   "options_page": "options.html",
@@ -85,7 +85,7 @@
     "48": "images/tabTimerAlert_icon48.png",
     "128": "images/tabTimerAlert_icon128.png"
   },
-  "manifest_version": 3
+  "manifest_version": 4
 }
 
 

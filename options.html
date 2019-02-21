@@ -30,6 +30,7 @@ body {
 body {
   background: #e6e6e6;
   font-family: 'Source Sans Pro', sans-serif;
+  margin-top: 0;
 }
 .container {
   width: 100%;
@@ -40,20 +41,40 @@ body {
   align-items: center;
 }
 h1 {
-  font-family: 'Alegreya Sans', sans-serif;
-  font-weight: 300;
-  margin-top: 0;
+    font-family: 'Alegreya Sans', sans-serif;
+    font-weight: 300;
+    margin-top: 0;
+    text-align: center;
+    margin-bottom: 0.5em;
+    padding: 0.7em;
+    background-color: #f1f1f1;
+    border: 1px solid #00000087;
+    font-size: 1.8em;
+    margin-top: 0;
 }
+
+h3{
+  font-family: 'Alegreya Sans', sans-serif;
+    font-weight: 300;
+    margin-top: 10em;
+    text-align: center;
+    padding: 0.2em;
+    background-color: #f1f1f1;
+    border: 1px solid #00000087;
+    font-size: 1.2em;
+}
+
 .control-group {
   display: inline-block;
-  vertical-align: top;
-  background: #fff;
-  text-align: left;
-  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
-  padding: 30px;
-  width: 200px;
-  height: 210px;
-  margin: 10px;
+    vertical-align: top;
+    background: #fff;
+    text-align: left;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    padding: 1em;
+    width: 20em;
+    height: 24em;
+    margin: 1em;
+    border-radius: 0.5em;
 }
 .control {
   display: block;
@@ -182,6 +203,168 @@ h1 {
 /* Theme 1 end */
 
 
+/* theme 2 start */
+
+
+/* Styles */
+body {
+  background-color: rgba(146,178,55,1);
+    font-family: Helvetica,Helvetica Neue,Arial;
+    color: #333333;
+    font-size: 1em;
+    line-height: 1;
+    text-align: center;
+}
+.clear {
+	clear: both;
+}
+
+div.switch{
+  font-size: 0.7em;
+}
+
+.switch label {
+    width: 5em;
+    height: 1.6em;
+    display: inline-block;
+    margin-top: 0.2em;
+    position: relative;
+    border-radius: 2em;
+    -webkit-background-clip: padding-box;
+    -moz-background-clip: padding-box;
+    background-clip: padding-box;
+    background: rgb(138,138,138);
+    background: -webkit-linear-gradient(top, rgba(138,138,138,1) 0%, rgba(140,140,140,1) 14%, rgba(159,159,159,1) 72%, rgba(164,164,164,1) 100%);
+    background: -moz-linear-gradient(top, rgba(138,138,138,1) 0%, rgba(140,140,140,1) 14%, rgba(159,159,159,1) 72%, rgba(164,164,164,1) 100%);
+    background: -o-linear-gradient(top, rgba(138,138,138,1) 0%, rgba(140,140,140,1) 14%, rgba(159,159,159,1) 72%, rgba(164,164,164,1) 100%);
+    background: -ms-linear-gradient(top, rgba(138,138,138,1) 0%, rgba(140,140,140,1) 14%, rgba(159,159,159,1) 72%, rgba(164,164,164,1) 100%);
+    background: linear-gradient(top, rgba(138,138,138,1) 0%, rgba(140,140,140,1) 14%, rgba(159,159,159,1) 72%, rgba(164,164,164,1) 100%);
+    box-shadow: inset 0 2px 5px 0 rgba(0, 0, 0, 0.1), inset 0 -1px 0 0 rgba(0, 0, 0, 0.1);
+    line-height: 1.8em;
+    font-style: normal;
+    color: #fff;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.1);
+    font-weight: bold;
+    -webkit-box-reflect: below 0px -webkit-gradient(linear, left top, left bottom, color-stop(0.5, transparent), to(rgba(255, 255, 255, 0.3)));
+    -moz-transition: all 1s ease-in;
+    -webkit-transition: all 1s ease-in;
+    -o-transition: all 1s ease-in;
+    transition: all 1s ease-in;
+    cursor: pointer;
+}
+
+.switch label.attention:hover {
+	background: rgb(238,159,7);
+	background: -moz-linear-gradient(top,  rgba(238,159,7,1) 0%, rgba(240,171,8,1) 45%, rgba(243,182,15,1) 100%);
+	background: -webkit-gradient(linear, left top, left bottom, color-stop(0%,rgba(238,159,7,1)), color-stop(45%,rgba(240,171,8,1)), color-stop(100%,rgba(243,182,15,1)));
+	background: -webkit-linear-gradient(top,  rgba(238,159,7,1) 0%,rgba(240,171,8,1) 45%,rgba(243,182,15,1) 100%);
+	background: -o-linear-gradient(top,  rgba(238,159,7,1) 0%,rgba(240,171,8,1) 45%,rgba(243,182,15,1) 100%);
+	background: -ms-linear-gradient(top,  rgba(238,159,7,1) 0%,rgba(240,171,8,1) 45%,rgba(243,182,15,1) 100%);
+	background: linear-gradient(to bottom,  rgba(238,159,7,1) 0%,rgba(240,171,8,1) 45%,rgba(243,182,15,1) 100%);
+	filter: progid:DXImageTransform.Microsoft.gradient( startColorstr='#ee9f07', endColorstr='#f3b60f',GradientType=0 );
+}
+.switch label.attention:hover:before {
+	content: "☢"; /* &#9762; */
+	font-size: 22px
+}
+.switch input[type=checkbox]:checked ~ label.attention:hover:before  {
+	content: "on";
+	font-size: 14px
+}
+
+
+.switch label i {
+    position: absolute;
+    top: 0.1em;
+    right: 3.4em;
+    width: 1.4em;
+    height: 1.4em;
+    display: block;
+    border-radius: 3em;
+    background: rgb(255,255,255);
+    background: -webkit-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(252,252,252,1) 11%, rgba(228,228,228,1) 50%, rgba(221,221,221,1) 53%, rgba(205,205,205,1) 97%, rgba(191,191,191,1) 100%);
+    background: -moz-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(252,252,252,1) 11%, rgba(228,228,228,1) 50%, rgba(221,221,221,1) 53%, rgba(205,205,205,1) 97%, rgba(191,191,191,1) 100%);
+    background: -o-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(252,252,252,1) 11%, rgba(228,228,228,1) 50%, rgba(221,221,221,1) 53%, rgba(205,205,205,1) 97%, rgba(191,191,191,1) 100%);
+    background: -ms-linear-gradient(top, rgba(255,255,255,1) 0%, rgba(252,252,252,1) 11%, rgba(228,228,228,1) 50%, rgba(221,221,221,1) 53%, rgba(205,205,205,1) 97%, rgba(191,191,191,1) 100%);
+    background: linear-gradient(top, rgba(255,255,255,1) 0%, rgba(252,252,252,1) 11%, rgba(228,228,228,1) 50%, rgba(221,221,221,1) 53%, rgba(205,205,205,1) 97%, rgba(191,191,191,1) 100%);
+    box-shadow: inset 0 -1em 1em 0 rgba(0, 0, 0, 0.1), inset 0 -1px 1px 0 rgba(255, 255, 255, 0.4), 0 2px 0 0 rgba(0, 0, 0, 0.2);
+    -webkit-transition: all 200ms ease;
+    -moz-transition: all 200ms ease;
+    -o-transition: all 200ms ease;
+    -ms-transition: all 200ms ease;
+    transition: all 200ms ease;
+}
+
+.switch label i:before {
+    content: "";
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1.1em;
+    height: 1.1em;
+    margin: -0.6em 0 0 -0.6em;
+    border-radius: 2em;
+    background: rgb(239,239,239);
+    background: -webkit-linear-gradient(top, rgba(239,239,239,1) 0%, rgba(225,225,225,1) 6%, rgba(225,225,225,1) 24%, rgba(229,229,229,1) 94%, rgba(242,242,242,1) 100%);
+    background: -moz-linear-gradient(top, rgba(239,239,239,1) 0%, rgba(225,225,225,1) 6%, rgba(225,225,225,1) 24%, rgba(229,229,229,1) 94%, rgba(242,242,242,1) 100%);
+    background: -o-linear-gradient(top, rgba(239,239,239,1) 0%, rgba(225,225,225,1) 6%, rgba(225,225,225,1) 24%, rgba(229,229,229,1) 94%, rgba(242,242,242,1) 100%);
+    background: -ms-linear-gradient(top, rgba(239,239,239,1) 0%, rgba(225,225,225,1) 6%, rgba(225,225,225,1) 24%, rgba(229,229,229,1) 94%, rgba(242,242,242,1) 100%);
+    background: linear-gradient(top, rgba(239,239,239,1) 0%, rgba(225,225,225,1) 6%, rgba(225,225,225,1) 24%, rgba(229,229,229,1) 94%, rgba(242,242,242,1) 100%);
+    box-shadow: inset 0 1px 0 0 rgba(0, 0, 0, 0.1);
+}
+.switch label:hover i {
+	box-shadow: inset 0 -3px 3px 0 rgba(0, 0, 0, 0.1), inset 0 -1px 1px 0 rgba(255, 255, 255, 0.4), 0 2px 0 0 rgba(0, 0, 0, 0.3);
+}
+.switch label:active i:before {
+	box-shadow: inset 0 1px 0 0 rgba(0, 0, 0, 0.3);
+}
+
+.switch label:before {
+    content: "off";
+    margin-left: 2em;
+    text-transform: uppercase;
+    -webkit-transition: all 200ms ease;
+    -moz-transition: all 200ms ease;
+    -o-transition: all 200ms ease;
+    -ms-transition: all 200ms ease;
+    transition: all 200ms ease;
+}
+
+.switch input[type=checkbox]:checked ~ label:before {
+    content: "on";
+    text-transform: uppercase;
+    margin-right: 1em;
+    margin-left: 1em;
+}
+
+.switch input[type=checkbox]:checked ~ label {
+    background: rgb(141,173,51);
+    background: -webkit-radial-gradient(center, ellipse cover, rgba(141,173,51,1) 0%, rgba(146,178,55,1) 24%, rgba(157,187,64,1) 55%, rgba(166,194,78,1) 100%);
+    background: -moz-radial-gradient(center, ellipse cover, rgba(141,173,51,1) 0%, rgba(146,178,55,1) 24%, rgba(157,187,64,1) 55%, rgba(166,194,78,1) 100%);
+    background: -o-radial-gradient(center, ellipse cover, rgba(141,173,51,1) 0%, rgba(146,178,55,1) 24%, rgba(157,187,64,1) 55%, rgba(166,194,78,1) 100%);
+    background: -ms-radial-gradient(center, ellipse cover, rgba(141,173,51,1) 0%, rgba(146,178,55,1) 24%, rgba(157,187,64,1) 55%, rgba(166,194,78,1) 100%);
+    background: radial-gradient(center, ellipse cover, rgba(141,173,51,1) 0%, rgba(146,178,55,1) 24%, rgba(157,187,64,1) 55%, rgba(166,194,78,1) 100%);
+}
+
+.switch input[type=checkbox]:checked ~ label i {
+	right: 0.1em;
+}
+
+/* you can hide leter */
+
+.switch input {
+ display: none;
+  -webkit-transition: all 0.3s ease-out; 
+     -moz-transition: all 0.3s ease-out; 
+       -o-transition: all 0.3s ease-out; 
+          transition: all 0.3s ease-out; 
+} 
+.switch input:hover {
+	opacity: 1;
+}
+
+/* theme 2 end*/
 
 
 /* animations */ /*
@@ -307,59 +490,83 @@ input:checked + .outside .inside {
 
 
     <div class="control-group">
-      <h1>Default Blinker</h1>
-      <label class="control control--radio"><img width="22rem" src="res/blinkers/default.gif" />
-        <input type="radio" name="radio" checked="checked"/>
-        <div class="control__indicator"></div>
+      <h1>General Settings</h1>
+      <div class="switch">
+        Enable audio notification
+      <input type="checkbox" id="audioEnable" />
+      <label for="audioEnable"> <!-- class="attention" -->
+        <i></i>
       </label>
-      <label class="control control--radio"><img  width="22rem" src="res/blinkers/1.gif" />
-        <input type="radio" name="radio"/>
-        <div class="control__indicator"></div>
-      </label>
-      <label class="control control--radio"><img  width="22rem" src="res/blinkers/2.gif" />
-        <input type="radio" name="radio"/>
-        <div class="control__indicator"></div>
-      </label>
-      <label class="control control--radio"><img  width="22rem" src="res/blinkers/3.gif" />
-        <input type="radio" name="radio"/>
-        <div class="control__indicator"></div>
-      </label>
-      <label class="control control--radio"><img  width="22rem" src="res/blinkers/4.gif" />
-        <input type="radio" name="radio"/>
-        <div class="control__indicator"></div>
-      </label>
-      <label class="control control--radio"><img  width="22rem" src="res/blinkers/5.gif" />
-        <input type="radio" name="radio"/>
-        <div class="control__indicator"></div>
-      </label>
+      </div>
+
+      <div class="switch">
+          Repeat audio notification after 10 seconds
+        <input type="checkbox" id="audioLoop" />
+        <label for="audioLoop"> <!-- class="attention" -->
+          <i></i>
+        </label>
+        </div>
+
     </div>
 
     <div class="control-group">
-      <h1>Radio buttons</h1>
-      <label class="control control--radio"><img width="22rem" src="res/blinkers/default.gif" />
-        <input type="radio" name="radio" checked="checked"/>
+      <h1>Default Blinker</h1>
+      <div class="controllBox">
+      <label class="control control--radio">Blinker Type #1 - <img width="22rem" src="res/blinkers/default.gif" />
+        <input type="radio" name="blinker" checked="checked" value="default" />
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio"><img  width="22rem" src="res/blinkers/1.gif" />
-        <input type="radio" name="radio"/>
+      <label class="control control--radio">Blinker Type #2 - <img  width="22rem" src="res/blinkers/1.gif" />
+        <input type="radio" name="blinker" value="1" />
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio"><img  width="22rem" src="res/blinkers/2.gif" />
-        <input type="radio" name="radio"/>
+      <label class="control control--radio">Blinker Type #3 - <img  width="22rem" src="res/blinkers/2.gif" />
+        <input type="radio" name="blinker" value="2" />
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio"><img  width="22rem" src="res/blinkers/3.gif" />
-        <input type="radio" name="radio"/>
+      <label class="control control--radio">Blinker Type #4 - <img  width="22rem" src="res/blinkers/3.gif" />
+        <input type="radio" name="blinker" value="3" />
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio"><img  width="22rem" src="res/blinkers/4.gif" />
-        <input type="radio" name="radio"/>
+      <label class="control control--radio">Blinker Type #5 - <img  width="22rem" src="res/blinkers/4.gif" />
+        <input type="radio" name="blinker" value="4" />
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio"><img  width="22rem" src="res/blinkers/5.gif" />
-        <input type="radio" name="radio"/>
+      <label class="control control--radio">Blinker Type #6 - <img  width="22rem" src="res/blinkers/5.gif" />
+        <input type="radio" name="blinker" value="5" />
         <div class="control__indicator"></div>
       </label>
+    </div>
+    </div>
+
+    <div class="control-group">
+      <h1>Default Alert Sound</h1>
+      <div class="controllBox">
+      <label class="control control--radio">Alert Type #1
+        <input type="radio" name="audioAlert" value="default" checked="checked"/>
+        <div class="control__indicator"></div>
+      </label>
+      <label class="control control--radio">Alert Type #2
+        <input type="radio" name="audioAlert" value="1"/>
+        <div class="control__indicator"></div>
+      </label>
+      <label class="control control--radio">Alert Type #3
+        <input type="radio" name="audioAlert" value="2"/>
+        <div class="control__indicator"></div>
+      </label>
+      <label class="control control--radio">Alert Type #4
+        <input type="radio" name="audioAlert" value="3"/>
+        <div class="control__indicator"></div>
+      </label>
+      <label class="control control--radio">Alert Type #5
+        <input type="radio" name="audioAlert" value="4"/>
+        <div class="control__indicator"></div>
+      </label>
+      <label class="control control--radio">Alert Type #6
+        <input type="radio" name="audioAlert"  value="5"/> 
+        <div class="control__indicator"></div>
+      </label>
+    </div>
     </div>
 
 
@@ -376,7 +583,7 @@ input:checked + .outside .inside {
     </div>
     -->
 
-
+ <h3>Change these settings to suit your needs, saving is done automatically when you change something.</h3>
   </body>
   <script src="options.js"></script>
 </html>

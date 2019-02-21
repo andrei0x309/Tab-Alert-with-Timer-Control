@@ -63,7 +63,7 @@ let getStorage = (async () => {
 
 
   var timer = function (callback, delay) {
-    var id, started, remaining = delay, running;
+    var id, started, remaining = delay, running, initialDelay=delay;
   
     this.start = function() {
         running = true;
@@ -90,7 +90,11 @@ let getStorage = (async () => {
   
         return remaining;
     }
-  
+    
+    this.getInitialDelay = function() {
+      return initialDelay;
+    }
+
     this.getStateRunning = function() {
         return running;
     }
@@ -442,15 +446,13 @@ var alertTab = function(tabid, bgWorker){
       
       mapTabswithTimer.set(mapValue[0], new timer( () => {
         alertTab(mapValue[0], registerMyExWorker);
-      },parseInt(window.extOptions.defaultAlertTime)*1000));
+      },mapValue[1]));
       
     }
     mapStartTimerQueue.clear();
 
     if (mapTabswithTimer.has(tab.tabId)){
-      if(mapStartTimerQueue.has(tab.tabId)){
-        mapStartTimerQueue.delete(tab.tabId);
-      }
+
       let tabTimer = mapTabswithTimer.get(tab.tabId);
       if(tabTimer.getTimeLeft() > 0) {
         console.log( "Timer was abruptly stoped ( "+ tabTimer.getTimeLeft() +"ms remaining) without triggering." )
@@ -458,8 +460,9 @@ var alertTab = function(tabid, bgWorker){
       tabTimer.stop();
       mapTabswithTimer.delete(tab.tabId);
       removeAlert(tab.tabId);
+      console.log(tabTimer.getInitialDelay());
       if(window.extOptions.recurentAlert){
-        mapStartTimerQueue.set(tab.tabId, null);
+        mapStartTimerQueue.set(tab.tabId, tabTimer.getInitialDelay());
       }
     }
     /*if( testT !== undefined ){
