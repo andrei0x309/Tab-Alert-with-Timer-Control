@@ -15,7 +15,7 @@ chrome.runtime.onInstalled.addListener(function() {
   chrome.storage.sync.set({options: 
     {
       blinker:'default',                   // default or 1, 2, 3, 4, 5
-      audio: false,                       // 
+      audio: true,                       // 
       audioLoop: false,                  //  
       audioNotification: 'default',     // default or 1, 2, 3, 4, 5
       defaultAlertTime: 5,           // in seconds
@@ -60,6 +60,7 @@ let getStorage = (async () => {
     await new Promise(resolve => setTimeout(resolve, 50));
   }
  })();
+ 
 
 
   var timer = function (callback, delay) {
@@ -163,31 +164,31 @@ let getStorage = (async () => {
           break;
           case '2':
           iconAnimInt = setInterval(function() {
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/2/frame_0_delay-0.15s.gif"}, 150);
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/2/frame_1_delay-0.15s.gif"}, 150*2);        
-            }, 300);  
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/2/frame_0_delay-0.15s.gif"}, 50);
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/2/frame_1_delay-0.15s.gif"}, 50*2);        
+            }, 100);  
           break;
           case '3':
           iconAnimInt = setInterval(function() {
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/3/frame_0_delay-0.1s.gif"}, 100);
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/3/frame_1_delay-0.1s.gif"}, 100*2);        
-            }, 60);  
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/3/frame_0_delay-0.1s.gif"}, 50);
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/3/frame_1_delay-0.1s.gif"}, 50*2);        
+            }, 100);  
           break;
           case '4':
           iconAnimInt = setInterval(function() {
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/4/frame_0_delay-0.6s.gif"}, 600);
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/4/frame_1_delay-0.6s.gif"}, 600*2);        
-            }, 1200);  
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/4/frame_0_delay-0.6s.gif"}, 50);
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/4/frame_1_delay-0.6s.gif"}, 50*2);        
+            }, 100);  
           break;
           case '5':
           iconAnimInt = setInterval(function() {
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_0_delay-0.17s.gif"}, 200);
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_1_delay-0.17s.gif"}, 200*2);
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_2_delay-0.17s.gif"}, 200*3);
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_3_delay-0.17s.gif"}, 200*4);
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_4_delay-0.17s.gif"}, 200*5);
-            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_5_delay-0.17s.gif"}, 200*6);
-            }, 1200);    
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_0_delay-0.17s.gif"}, 50);
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_1_delay-0.17s.gif"}, 50*2);
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_2_delay-0.17s.gif"}, 50*3);
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_3_delay-0.17s.gif"}, 50*4);
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_4_delay-0.17s.gif"}, 50*5);
+            setTimeout(function(){ d.getElementById("extalerticon").href =  extPath + "res/blinkers/frames/5/frame_5_delay-0.17s.gif"}, 50*6);
+            }, 300);    
 
           break;
           default:
@@ -265,21 +266,21 @@ let getStorage = (async () => {
         }
 
         let alertPath = extPath +  audioPartialPath;
-        let myAudio = new Audio(alertPath);
+        let myAudio = new via.Audio(alertPath);
         myAudio.play();
 
         if(options.audioLoop){
           setTimeout(() => {
             AudioAlertLoop(alertPath);
-          }, 3500);
+          }, 5000);
         }
       }
 
 
       function AudioAlertLoop(audioSoundPath){
         audioInterval = setInterval(function() {
-          new Audio(audioSoundPath).play();
-        },3500);
+          new via.Audio(audioSoundPath).play();
+        },5000);
       }
 
       

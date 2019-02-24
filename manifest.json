@@ -1,9 +1,9 @@
 {
   "name": "Tab timer alert",
-  "version": "1.0.4",
-  "version_name": "1.0.4 - build development",
-  "description": "Dev Get alerted when you want to return to a specific tab that you placed a timer on.",
-  "permissions": ["activeTab", "declarativeContent", "storage", "tabs"],
+  "version": "1.0.6",
+  "version_name": "1.0.6 - RC",
+  "description": "You can use this extension to get alerted when you want to return to a specific tab that you placed an alert timer on.",
+  "permissions": ["activeTab", "declarativeContent", "storage"],
   "options_page": "options.html",
   "background": {
     "scripts": ["background.js"],
@@ -85,7 +85,7 @@
     "48": "images/tabTimerAlert_icon48.png",
     "128": "images/tabTimerAlert_icon128.png"
   },
-  "manifest_version": 4
+  "manifest_version": 6
 }
 
 

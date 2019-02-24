@@ -99,7 +99,7 @@ timerStartButon.onclick = function(element) {
       if( !(bgP.mapStartTimerQueue.has(tabs[0].id)) && !( bgP.mapTabswithTimer.has(tabs[0].id)) ) {
         bgP.mapStartTimerQueue.set(tabs[0].id, inputSeconds*1000);
 
-        displayAlert('success', "An alert timer has been placed on this tab, alert will triger after "+ inputSeconds +"seconds after you left this tab!");
+        displayAlert('success', "An alert timer has been placed on this tab, alert will triger after "+ inputSeconds +" seconds after you left this tab!");
 
       }else{
       displayAlert('error', "An alert timer was already started on this tab!");
@@ -114,8 +114,11 @@ timerStartButon.onclick = function(element) {
 };
 
 
-timerStopButton.onclick = function(element) {
+timerStopButton.onclick = function() {
   let bgP = chrome.extension.getBackgroundPage();
+  if(bgP.window.extOptions.defaultAlertTime.recurentAlert ){
+
+
   chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
   if( !(bgP.mapStartTimerQueue.has(tabs[0].id)) && !( bgP.mapTabswithTimer.has(tabs[0].id)) ) {
     displayAlert('error', "There is repeating no alert timer to remove on this tab!");
@@ -125,6 +128,9 @@ timerStopButton.onclick = function(element) {
     displayAlert('success', "The alert timer and reapting alert timer is stoped!");
   }
   });
+}else{
+  displayAlert('error', "This button can only be used when repeating alert is on, check the extension options page to change that.");
+}
 };
 
 

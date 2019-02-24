@@ -3,22 +3,510 @@
   <head>
     <style>
   
-  /* Button Play */
+/* Number picker */
 
+.alert-hidden{
+  display: none;
+}
 
-
-  .buttonPlay {
+hr{
   border: 0;
-  background: transparent;
+  border-top: 1px solid rgba(0, 128, 11, 0.479);
+}
+
+h4{
+    display: block;
+    margin-block-start: 0.5em;
+    margin-block-end: 0.5em;
+    margin-inline-start: 0px;
+    margin-inline-end: 0px;
+    font-weight: bold;
+    font-size: 0.9em;
+}
+
+input[type=number]::-webkit-inner-spin-button,
+input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type=number] {
+  -moz-appearance: textfield;
+  font-family: "Roboto", sans-serif;
+}
+
+/*Code */
+.wrapper {
+  position: relative;
+    height: 4.2em;
+    width: 10em;
+    margin: auto;
+}
+.wrapper:after {
+  content: "seconds";
+    position: absolute;
+    bottom: -0.5em;
+    left: 1.3em;
+    width: calc(100% - 4.4em);
+    text-align: center;
+}
+
+input {
+    height: 3.2em;
+    background: #FFFFFF;
+    border: 1px solid #E3E3E3;
+    border-radius: 4px 0 0 4px;
+    font-size: 1.3em;
+    color: #434343;
+    text-align: center;
+    width: calc(100% - 1.7em);
+    font-weight: bold;
+    padding-bottom: 1em;
+}
+
+.input-button {
+  position: absolute;
+    height: 2.7em;
+    width: 2.5em;
+    border: 1px solid #E3E3E3;
+    color: #969696;
+    text-align: center;
+    line-height: 2.8em;
+    cursor: pointer;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+.input-button:hover {
+  background: #FAFAFA;
+}
+.input-button.add {
+    top: 0;
+    right: -0.5em;
+    border-radius: 0 0.4em 0 0;
+}
+.input-button.remove {
+  bottom: -1.45em;
+    right: -0.5em;
+    border-radius: 0 0 0.4em 0;
+}
+
+
+
+
+  /* Audio Icon */
+
+
+  i[class*="icss-"] {
+  position: relative;
+  display:inline-block;
+  font-style: normal;
+  background-color:currentColor;
   box-sizing: border-box;
-  width: 0;
-  height: 34px;
-  border-color: transparent transparent transparent #202020;
-  transition: 100ms all ease;
-  cursor: pointer;
-  border-style: solid;
-  border-width: 17px 0 17px 20px;
+  vertical-align: middle;
+}
+i[class*="icss-"]:before, 
+i[class*="icss-"]:after {
+  content: "";
+  border-width: 0; 
+  position: absolute;
+  box-sizing: border-box;
+}
+
+/* Size */
+[class*="icss-"].xxsmall {
+  font-size: .45em;
+}
+[class*="icss-"].xsmall {
+  font-size: .5em;
+}
+[class*="icss-"].small {
+  font-size: .65em;
+}
+[class*="icss-"].x1_5 {
+  font-size: 1.5em;
+}
+[class*="icss-"].x2 {
+  font-size: 2em;
+}
+[class*="icss-"].x2_5 {
+  font-size: 2.5em;
+}
+[class*="icss-"].x3 {
+  font-size: 3em;
+}
+[class*="icss-"].x4 {
+  font-size: 4em;
+}
+[class*="icss-"].x5 {
+  font-size: 5em;
+}
+
+/* Align text-bottom */
+i[class*="icss-"].bottom {
+  vertical-align:text-bottom;
+}
+
+/* flip */
+.flip {
+  transform: scaleX(-1);
+}
+
+/* rotate */
+i[class*="icss-"].rot10 {
+  transform: rotate(10deg);
+}
+i[class*="icss-"].rot-10 {
+  transform: rotate(-10deg);
+}
+i[class*="icss-"].rot20 {
+  transform: rotate(20deg);
+}
+i[class*="icss-"].rot-20 {
+  transform: rotate(-20deg);
+}
+i[class*="icss-"].rot45 {
+  transform: rotate(45deg);
+}
+i[class*="icss-"].rot-45 {
+  transform: rotate(-45deg);
+}
+i[class*="icss-"].rot90 {
+  transform: rotate(90deg);
+}
+i[class*="icss-"].rot-90 {
+  transform: rotate(-90deg);
+}
+i[class*="icss-"].rot180 {
+  transform: rotate(180deg);
+}
+i[class*="icss-"].rot-180 {
+  transform: rotate(-180deg);
+}
+
+/* force animation */
+i.icss-anim,
+i.icss-anim:before,
+i.icss-anim:after {   
+  transition: all 1s;
+}
+
+/* Spin */
+.icss-spin {
+  animation: spin 2s infinite linear;
+}
+.icss-pulse {
+  animation: spin 1s infinite steps(8);
+}
+
+.icss-spin-hover:hover {
+  animation: spin 2s infinite linear;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
   }
+  100% {
+    transform: rotate(359deg);
+  }
+}
+
+/* BELL */
+@keyframes ring {
+	0%{transform:rotate(-15deg)}
+	2%{transform:rotate(15deg)}
+	4%{transform:rotate(-18deg)}
+	6%{transform:rotate(18deg)}
+	8%{transform:rotate(-22deg)}
+	10%{transform:rotate(22deg)}
+	12%{transform:rotate(-18deg)}
+	14%{transform:rotate(18deg)}
+	16%{transform:rotate(-12deg)}
+	18%{transform:rotate(12deg)}
+	20%,100%{transform:rotate(0deg)}
+}
+
+.icss-ring {
+  animation: ring 2s infinite ease;
+}
+.icss-ring-hover:hover {
+  animation: ring 2s infinite ease;
+}
+
+/* VERTICAL */
+@keyframes vertical {
+	0%{transform:translate(0,-3px)}
+	4%{transform:translate(0,3px)}
+	8%{transform:translate(0,-3px)}
+	12%{transform:translate(0,3px)}
+	16%{transform:translate(0,-3px)}
+	20%{transform:translate(0,3px)}
+	22%,100%{transform:translate(0,0)}
+}
+.icss-vibes,
+.icss-vibes-hover:hover {
+	animation: vertical 2s ease infinite;
+}
+
+/* HORIZONTAL */
+@keyframes horizontal {
+	0%{transform:translate(0,0)}
+	6%{transform:translate(5px,0)}
+	12%{transform:translate(0,0)}
+	18%{transform:translate(5px,0)}
+	24%{transform:translate(0,0)}
+	30%{transform:translate(5px,0)}
+	36%,100%{transform:translate(0,0)}
+}
+.icss-shake,
+.icss-shake-hover:hover {
+	animation: horizontal 2s ease infinite;
+}
+
+/* TADA */
+@keyframes tada {
+	0% {transform: scale(1)}
+	10%,20% {transform:scale(.9) rotate(-8deg);}
+	30%,50%,70% {transform:scale(1.3) rotate(8deg)}
+	40%,60% {transform:scale(1.3) rotate(-8deg)}
+	80%,100% {transform:scale(1) rotate(0)}
+}
+
+.icss-tada,
+.icss-tada-hover:hover{
+	animation: tada 2s linear infinite;
+}
+
+/* Reverse animation */
+.icss-reverse {
+  animation-direction: reverse;
+}
+[class*="-hover"].icss-reverse:hover {
+  animation-direction: reverse;
+}
+
+/* Stack icons */
+.icss-stack {
+  position: relative;
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+}
+
+.icss-stack i[class*="icss-"] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-.5em, -.5em);
+}
+
+.icss-stack i[class*="icss-"].bottom {
+  bottom: 0;
+  top: auto;
+}
+
+/* shadow icon */
+.icss-shadow {
+  position: relative;
+  width: 1em;
+  height: 1em;
+  display: inline-block;
+}
+
+.icss-shadow i[class*="icss-"] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-.5em, -.5em);
+}
+
+.icss-shadow i[class*="icss-"]:first-child {
+  top: 54%;
+  left: 54%;
+}
+
+i.icss-sound-2 {
+    width: .45em;
+    height: .7em;
+    background-color: transparent;
+    border: .2em solid transparent;
+    border-right: .24em solid currentColor; 
+    border-left: 0;
+    box-shadow: inset .15em 0;
+    margin: .15em .5em .15em .05em;
+    font-size: 1.8em;
+}
+i.icss-sound-2:before {
+    width: .7em;
+    height: .7em;
+    border: .1em solid transparent;
+    box-shadow: inset 0 0 0 .1em, 0 0 0 .09em;
+    border-radius: 50%; 
+    clip: rect(-.4em .8em .35em .35em);
+    top: 50%;
+    left: .1em;
+    transform: scaleX(.8) translateY(-50%) rotate(45deg);
+}
+i.icss-sound-2:after {
+    width: .7em;
+    height: .7em;
+    border: .1em solid transparent;
+    border-radius: 50%; 
+    clip: rect(-.4em .8em .35em .35em);
+    top: 50%;
+    left: .1em;
+    transform: scaleX(.8) translateY(-50%) rotate(45deg);
+}
+
+
+i.icss-question-circle {
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    border: .1em solid currentColor;
+    background-color: transparent;
+        
+}
+i.icss-question-circle:before {
+    width: .4em;
+    height: .4em;
+    border: .1em solid currentColor;
+    border-bottom-color: transparent;
+    border-radius: 50%;
+    box-shadow: .26em .26em 0 -.14em;
+    top: .1em;
+    left: .2em;
+    transform: rotate(45deg); 
+}
+i.icss-question-circle:after {
+    width: .1em;
+    height: .16em;
+    background-color: currentColor;
+    top: .4em;
+    left: .35em;
+    border-radius: .05em 0 0;
+}
+
+i.icss-exclamation-circle {
+    width: 1em;
+    height: 1em;
+    border-radius: 50%;
+    border: .1em solid currentColor;
+    background-color: transparent;
+        
+}
+i.icss-exclamation-circle:before {
+    width: .15em;
+    border: .015em solid transparent;
+    border-top: .38em solid currentColor;
+    border-bottom: .09em solid transparent;
+    box-shadow: 0 .13em 0 -.012em;
+    top: .1em;
+    left: 50%;
+    transform: translateX(-50%); 
+}
+
+
+i.icss-x{
+    width: 0em;
+    height: .18em;
+    background-color: transparent;
+    margin: .41em 0.5em;
+}
+i.icss-x:before,
+i.icss-x:after {
+    width: 1em;
+    height: .18em;
+    top: 50%;
+    left: 50%;
+    border-radius: .06em;
+    background-color: currentColor;
+}
+
+i.icss-x:before {
+    transform: translate(-50%, -50%) rotate(-225deg)
+}
+i.icss-x:after{
+    transform: translate(-50%, -50%) rotate(225deg)
+}
+
+.iconNowPlay{
+ color: rgb(202, 54, 8);
+}
+
+/* alerts */
+
+.alert {
+    min-width: 20em;
+    padding: 1em;
+    margin-bottom: 0.5em;
+    border: 1px solid transparent;
+    border-radius: 3px;
+    text-align: left;
+    font-size: 1.1em;
+}
+
+.alert-hidden{
+  display: none;
+}
+
+.alert-success {
+  background-color: #91cf91;
+  border-color: #80c780;
+  color: #3d8b3d;
+}
+.alert-warning {
+  background-color: #ebc063;
+  border-color: #e8b64c;
+  color: #a07415;
+}
+.alert-danger {
+  background-color: #e27c79;
+  border-color: #dd6864;
+  color: #9f2723;
+}
+.alert p {
+  padding: 0;
+  margin: 0;
+}
+.alert i {
+  padding-right: 5px;
+  vertical-align: middle;
+  font-size: 24px;
+}
+.alert .close-alert {
+  -webkit-appearance: none;
+  position: relative;
+  float: right;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+  background: 0 0;
+  font-size: 21px;
+  line-height: 1;
+  font-weight: bold;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7);
+  filter: alpha(opacity=40);
+  opacity: .4;
+}
+.alert .close-alert:hover {
+  filter: alpha(opacity=70);
+  opacity: .7;
+}
+
+.shadow-1, .alert {
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+.shadow-2, .alert:hover {
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.16), 0 3px 6px rgba(0, 0, 0, 0.23);
+}
+
+
 
 /* Theme 1 start */
 
@@ -26,11 +514,6 @@
 html,
 body {
   height: 100%;
-}
-body {
-  background: #e6e6e6;
-  font-family: 'Source Sans Pro', sans-serif;
-  margin-top: 0;
 }
 .container {
   width: 100%;
@@ -40,7 +523,7 @@ body {
   justify-content: center;
   align-items: center;
 }
-h1 {
+h1,h2 {
     font-family: 'Alegreya Sans', sans-serif;
     font-weight: 300;
     margin-top: 0;
@@ -53,15 +536,32 @@ h1 {
     margin-top: 0;
 }
 
-h3{
+h2 {
+  font-size: 1.4em;
+  margin-bottom: 1em;
+}
+
+h3 {
   font-family: 'Alegreya Sans', sans-serif;
     font-weight: 300;
-    margin-top: 10em;
     text-align: center;
     padding: 0.2em;
     background-color: #f1f1f1;
     border: 1px solid #00000087;
     font-size: 1.2em;
+}
+
+.footer {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  text-align: center;
+}
+
+.controllBox {
+  font-size:0.9em;
+  margin-left:30%;
 }
 
 .control-group {
@@ -71,19 +571,41 @@ h3{
     text-align: left;
     box-shadow: 0 1px 2px rgba(0,0,0,0.1);
     padding: 1em;
-    width: 20em;
+    width: 26em;
     height: 24em;
     margin: 1em;
     border-radius: 0.5em;
 }
+
+.control-group-box-down {
+    vertical-align: top;
+    background: #fff;
+    text-align: left;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    padding: 1em;
+    width: 84em;
+   margin-left: auto;
+   margin-right: auto;
+   border-radius: 0.5em;
+
+    display: flex;
+  flex-direction: column;
+  min-height: 30vh;
+  margin-top: 1em;
+  margin-bottom: 5em;
+
+
+}
+
+
 .control {
   display: block;
   position: relative;
-  padding-left: 30px;
-  margin-bottom: 15px;
+  padding-left: 2em;
+  margin-bottom: 0.7em;
   cursor: pointer;
-  font-size: 18px;
 }
+
 .control input {
   position: absolute;
   z-index: -1;
@@ -97,6 +619,31 @@ h3{
   width: 20px;
   background: #e6e6e6;
 }
+
+
+.radioAudio{
+  height:1.7em;
+}
+
+.blinkerSp{
+  margin-top: 0.37em;
+    /* display: inline-block; */
+    position: absolute;
+}
+
+.audioSp{
+  margin-top: 0em;
+    /* display: inline-block; */
+    position: absolute;
+}
+
+
+
+.blinkerImg {
+  margin-left:8em;
+}
+
+
 .control--radio .control__indicator {
   border-radius: 50%;
 }
@@ -105,11 +652,11 @@ h3{
   background: #ccc;
 }
 .control input:checked ~ .control__indicator {
-  background: #2aa1c0;
+  background: rgba(141,173,51,1) 0%;
 }
 .control:hover input:not([disabled]):checked ~ .control__indicator,
 .control input:checked:focus ~ .control__indicator {
-  background: #0e647d;
+  background: rgb(130, 163, 38) 0%;
 }
 .control input:disabled ~ .control__indicator {
   background: #e6e6e6;
@@ -207,6 +754,13 @@ h3{
 
 
 /* Styles */
+
+@keyframes bodyAnim {
+    0%{background-position:86% 0%}
+    50%{background-position:15% 100%}
+    100%{background-position:86% 0%}
+}
+
 body {
   background-color: rgba(146,178,55,1);
     font-family: Helvetica,Helvetica Neue,Arial;
@@ -214,13 +768,27 @@ body {
     font-size: 1em;
     line-height: 1;
     text-align: center;
+    margin-top:0;
+
+background: linear-gradient(224deg, #246655, #3c6ac6, #65c35c, #9848bd);
+background-size: 800% 800%;
+
+/* animation: bodyAnim 28s ease infinite; */
+
+
+
 }
+ 
+
+
+
 .clear {
 	clear: both;
 }
 
 div.switch{
-  font-size: 0.7em;
+  font-size: 0.77em;
+  margin-bottom: 0.5em;
 }
 
 .switch label {
@@ -487,10 +1055,17 @@ input:checked + .outside .inside {
    
  <h1> Tab Timer settings</h1>
     
-
+ <div id="exAlert" class="alert-hidden">
+    <div id="exAlertBox" class="alert alert-warning" role="alert">
+        <button id="closeAlertBtn" type="button" class="close-alert"><i class="icss-x"></i></button>
+        <i class="icss-exclamation-circle"></i>&nbsp;
+        <span style="line-height: 2em; display: inline-table;" id="alertMsg">Message </span>
+      </div>
+  <hr>
+ </div>
 
     <div class="control-group">
-      <h1>General Settings</h1>
+      <h2>General Settings</h2>
       <div class="switch">
         Enable audio notification
       <input type="checkbox" id="audioEnable" />
@@ -500,70 +1075,87 @@ input:checked + .outside .inside {
       </div>
 
       <div class="switch">
-          Repeat audio notification after 10 seconds
+          Repeat audio notification after 5 seconds
         <input type="checkbox" id="audioLoop" />
         <label for="audioLoop"> <!-- class="attention" -->
           <i></i>
         </label>
         </div>
 
+        <div class="switch">
+            Automaticaly reactivate the alert timer when it was set on a tab
+          <input type="checkbox" id="repeatAlert" />
+          <label for="repeatAlert"> <!-- class="attention" -->
+            <i></i>
+          </label>
+          </div>
+
+
+        <h4>Default time in seconds till an alert is triggered: </h4>
+        <div class="wrapper">
+          <input id="popupTimeAlert" type="number" value="5" />
+          <span  id="btnAdd" class="input-button add">+</span>
+          <span  id="btnRem" class="input-button remove">-</span>
+        </div>
+
+
     </div>
 
     <div class="control-group">
-      <h1>Default Blinker</h1>
+      <h2>Default Blinker</h2>
       <div class="controllBox">
-      <label class="control control--radio">Blinker Type #1 - <img width="22rem" src="res/blinkers/default.gif" />
-        <input type="radio" name="blinker" checked="checked" value="default" />
+      <label class="control control--radio"><span class="blinkerSp">Blinker Type #1 - </span><img class="blinkerImg" width="22em" src="res/blinkers/default.gif" />
+        <input type="radio" name="blinker" id="blinkerdefault" checked="checked" value="default" />
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio">Blinker Type #2 - <img  width="22rem" src="res/blinkers/1.gif" />
-        <input type="radio" name="blinker" value="1" />
+      <label class="control control--radio"><span class="blinkerSp">Blinker Type #2 - </span><img class="blinkerImg"  width="22em" src="res/blinkers/1.gif" />
+        <input type="radio" name="blinker" id="blinker1" value="1" />
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio">Blinker Type #3 - <img  width="22rem" src="res/blinkers/2.gif" />
-        <input type="radio" name="blinker" value="2" />
+      <label class="control control--radio"><span class="blinkerSp">Blinker Type #3 - </span><img class="blinkerImg"  width="22em" src="res/blinkers/2.gif" />
+        <input type="radio" name="blinker" id="blinker2" value="2" />
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio">Blinker Type #4 - <img  width="22rem" src="res/blinkers/3.gif" />
-        <input type="radio" name="blinker" value="3" />
+      <label class="control control--radio"><span class="blinkerSp">Blinker Type #4 - </span><img class="blinkerImg"  width="22em" src="res/blinkers/3.gif" />
+        <input type="radio" name="blinker" id="blinker3" value="3" />
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio">Blinker Type #5 - <img  width="22rem" src="res/blinkers/4.gif" />
-        <input type="radio" name="blinker" value="4" />
+      <label class="control control--radio"><span class="blinkerSp">Blinker Type #5 - </span><img class="blinkerImg"  width="22em" src="res/blinkers/4.gif" />
+        <input type="radio" name="blinker" id="blinker4" value="4" />
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio">Blinker Type #6 - <img  width="22rem" src="res/blinkers/5.gif" />
-        <input type="radio" name="blinker" value="5" />
+      <label class="control control--radio"><span class="blinkerSp">Blinker Type #6 - </span><img class="blinkerImg"  width="22em" src="res/blinkers/5.gif" />
+        <input type="radio" name="blinker" id="blinker5" value="5" />
         <div class="control__indicator"></div>
       </label>
     </div>
     </div>
 
     <div class="control-group">
-      <h1>Default Alert Sound</h1>
+      <h2>Default Alert Sound</h2>
       <div class="controllBox">
-      <label class="control control--radio">Alert Type #1
-        <input type="radio" name="audioAlert" value="default" checked="checked"/>
+      <label class="control control--radio radioAudio" ><span class="audioSp">Alert Type #1 - <i data-audio-val="default" id="iconAudiodefault" class="icss-sound-2"></i></span>&nbsp;
+        <input type="radio" name="audioAlert" id="audiodefault" value="default" checked="checked"/>
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio">Alert Type #2
-        <input type="radio" name="audioAlert" value="1"/>
+      <label class="control control--radio radioAudio"><span class="audioSp">Alert Type #2 - <i data-audio-val="1" id="iconAudio1" class="icss-sound-2"></i></span>&nbsp;
+        <input type="radio" name="audioAlert" id="audio1" value="1"/>
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio">Alert Type #3
-        <input type="radio" name="audioAlert" value="2"/>
+      <label class="control control--radio radioAudio"><span class="audioSp">Alert Type #3 - <i data-audio-val="2" id="iconAudio2" class="icss-sound-2"></i></span>&nbsp;
+        <input type="radio" name="audioAlert" id="audio2" value="2"/>
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio">Alert Type #4
-        <input type="radio" name="audioAlert" value="3"/>
+      <label class="control control--radio radioAudio"><span class="audioSp">Alert Type #4 - <i data-audio-val="3" id="iconAudio3" class="icss-sound-2"></i></span>&nbsp;
+        <input type="radio" name="audioAlert" id="audio3" value="3"/>
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio">Alert Type #5
-        <input type="radio" name="audioAlert" value="4"/>
+      <label class="control control--radio radioAudio"><span class="audioSp">Alert Type #5 - <i data-audio-val="4" id="iconAudio4" class="icss-sound-2"></i></span>&nbsp;
+        <input type="radio" name="audioAlert" id="audio4" value="4"/>
         <div class="control__indicator"></div>
       </label>
-      <label class="control control--radio">Alert Type #6
-        <input type="radio" name="audioAlert"  value="5"/> 
+      <label class="control control--radio radioAudio"><span class="audioSp">Alert Type #6 - <i data-audio-val="5" id="iconAudio5" class="icss-sound-2"></i></span>&nbsp;
+        <input type="radio" name="audioAlert" id="audio5" value="5"/> 
         <div class="control__indicator"></div>
       </label>
     </div>
@@ -582,8 +1174,30 @@ input:checked + .outside .inside {
       <label><input type="radio" name="radios" value=""><span class="outside"><span class="inside"></span></span><img  width="22rem" src="res/blinkers/5.gif" /></label>
     </div>
     -->
+<hr>
 
- <h3>Change these settings to suit your needs, saving is done automatically when you change something.</h3>
+
+<div class="control-group-box-down">
+    <h3>Extension Info</h3>
+    <h4>Simple Description: </h4>
+    <p>This extension is designed to help you know when you have to return to a tab, after a specific time of inactivity, setting the amount of inactivity time and the timer is done from the extension button.</p>
+    <p>The alert can consist of two modes, one is required and it will change the icon of the tab that you want to receive an alert to an animated blinker, and one is optional, a short audio notification that can be tested on the options page.</p>
+    <p>With this extension you can place an alert timer on any tab you want and after you leave the tab the timer will trigger and when the timer will reach 0 seconds it will fire an alert.</p>
+    <p>This extension can be used in scenarios like this:</p>
+      <ol>
+        <li>an online exam when you have to return to a tab in x seconds</li>
+        <li>waiting for a download link to be prepared</li>
+        <li>in case of remote work when you need to check a tab frequently</li>
+      </ol>
+    <p>If you activate a tab on which a timer alert was placed the timer will automatically stop,using the default settings a new alert timer will be placed again when you leave the tab with the initial timing set, not with the remaing time of the previous stoped timer.</p>
+    <h4>Privacy Policy: </h4>
+    <p>This extension does not collect any data form your device.</p>
+    <p>This extension does not use external files, evertyhig is packed into the extension.</p>
+    <p>This extension dosen't use special permissions, these are the permisions from extension manifest:  ["activeTab", "declarativeContent", "storage"]</p>
+    <p>This extension is completely open source, the source is available on my Gitlab - <a href="https://gitlab.flashsoft.ro/explore/projects">https://gitlab.flashsoft.ro</a>, also you can reach me by using my website - <a href="https://flashsoft.ro">https://flashsoft.ro</a>. </p>
+    
+</div>
+ <h3 class="footer">Change these settings to suit your needs, saving is done automatically when you change something.</h3>
   </body>
   <script src="options.js"></script>
 </html>
