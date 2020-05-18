@@ -1,0 +1,10 @@
+{
+  "appName": {
+    "message": "Tab timer alert",
+    "description": "The title of the application, displayed in the web store."
+  },
+  "appDesc": {
+    "message": "Place a timer alert on a tab, very useful of you want to return to a tab after a specific number of seconds.", 
+    "description":"The description of the application, displayed in the web store."
+  }
+}

@@ -262,7 +262,7 @@ let getStorage = (async () => {
             audioPartialPath = "res/sounds/1.wav";
             break;
           case "2":
-            audioPartialPath = "res/sounds/2.m4a";
+            audioPartialPath = "res/sounds/2.ogg";
             break;
           case "3":
             audioPartialPath = "res/sounds/3.ogg";
@@ -333,7 +333,7 @@ let getStorage = (async () => {
         let nodeList = document.getElementsByTagName("link");
         for (var i = 0; i < nodeList.length; i++)
         {
-            let relLink = nodeList[i].getAttribute("rel");
+            let relLink = nodeList[i].getAttribute("rel").toLowerCase();
             if(( relLink === "icon")||( relLink === "shortcut icon") || ( relLink === "alternate icon") || ( relLink === "mask-icon"))
             {
               favicon.push(nodeList[i]);

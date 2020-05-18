@@ -33,7 +33,7 @@ function testAudioAlert(audio){
       audioPath = chrome.extension.getURL("res/sounds/1.wav");
       break;
     case "2":
-      audioPath = chrome.extension.getURL("res/sounds/2.m4a");
+      audioPath = chrome.extension.getURL("res/sounds/2.ogg");
       break;
     case "3":
       audioPath = chrome.extension.getURL("res/sounds/3.ogg");

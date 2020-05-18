@@ -1,8 +1,10 @@
 {
-  "name": "Tab timer alert",
+  "manifest_version": 2,
+  "name": "__MSG_appName__",
+  "description": "__MSG_appDesc__",
+  "default_locale": "en",
   "version": "1.0.7",
   "version_name": "1.0.7",
-  "description": "You can use this extension to get alerted when you want to return to a specific tab that you placed an alert timer on.",
   "permissions": ["activeTab", "declarativeContent", "storage", "webRequest", "webRequestBlocking", "<all_urls>", "http://*/*", "https://*/*"],
   "options_page": "options.html",
   "background": {
@@ -18,28 +20,22 @@
       "128": "images/tabTimerAlert_icon128.png"
     }
   },
-
   "web_accessible_resources": [
     //Alert Sounds
     "res/sounds/1.wav",
-    "res/sounds/2.m4a",
+    "res/sounds/2.ogg",
     "res/sounds/3.ogg",
     "res/sounds/4.ogg",
     "res/sounds/5.ogg",
     "res/sounds/default.wav",
-    // Low Volume Click for starting the timer
     "res/sounds/extremly_LV_btnClck.ogg",
-
-
     //Javascipt Libs
     "res/via/controller/controller.js",
     "res/via/controller/object.js",
     "res/via/controller/property.js",
     "res/via/receiver/receiver.js",
-    
     // Service Worker
     "res/exInjectWorker.js",
-
     // Blinkers as gif
     "res/blinkers/1.gif",
     "res/blinkers/2.gif",
@@ -47,8 +43,6 @@
     "res/blinkers/4.gif",
     "res/blinkers/5.gif",
     "res/blinkers/default.gif",
-
-
     // Frames For Blinkers
     // Default
     "res/blinkers/frames/default/frame_0_delay-0.05s.gif",
@@ -87,11 +81,6 @@
     "32": "images/tabTimerAlert_icon32.png",
     "48": "images/tabTimerAlert_icon48.png",
     "128": "images/tabTimerAlert_icon128.png"
-  },
-  "manifest_version": 2
+  }
+  
 }
-
-
-
-
-
