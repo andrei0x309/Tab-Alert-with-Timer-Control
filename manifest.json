@@ -1,9 +1,9 @@
 {
   "name": "Tab timer alert",
-  "version": "1.0.6",
-  "version_name": "1.0.6 - RC",
+  "version": "1.0.7",
+  "version_name": "1.0.7",
   "description": "You can use this extension to get alerted when you want to return to a specific tab that you placed an alert timer on.",
-  "permissions": ["activeTab", "declarativeContent", "storage"],
+  "permissions": ["activeTab", "declarativeContent", "storage", "webRequest", "webRequestBlocking", "<all_urls>", "http://*/*", "https://*/*"],
   "options_page": "options.html",
   "background": {
     "scripts": ["background.js"],
@@ -27,7 +27,10 @@
     "res/sounds/4.ogg",
     "res/sounds/5.ogg",
     "res/sounds/default.wav",
-    
+    // Low Volume Click for starting the timer
+    "res/sounds/extremly_LV_btnClck.ogg",
+
+
     //Javascipt Libs
     "res/via/controller/controller.js",
     "res/via/controller/object.js",
@@ -85,7 +88,7 @@
     "48": "images/tabTimerAlert_icon48.png",
     "128": "images/tabTimerAlert_icon128.png"
   },
-  "manifest_version": 6
+  "manifest_version": 2
 }
 
 

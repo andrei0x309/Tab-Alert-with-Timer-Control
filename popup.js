@@ -15,6 +15,10 @@
 let bgP = chrome.extension.getBackgroundPage();
 
 
+if(! bgP.window.extOptions.recurentAlert ){
+  timerStopButton.classList.add("alert-hidden");
+}
+
 var input = document.getElementById("popupTimeAlert"),
     input_val = parseInt(input.value),
     btn_add = document.getElementById("btnAdd"),
@@ -97,9 +101,27 @@ timerStartButon.onclick = function(element) {
     chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {
  
       if( !(bgP.mapStartTimerQueue.has(tabs[0].id)) && !( bgP.mapTabswithTimer.has(tabs[0].id)) ) {
+        
+        chrome.tabs.executeScript(tabs[0].id,
+          //{code: 'document.body.style.backgroundColor = "' + color + '";'}
+      
+          { code:               
+            'document.getElementsByTagName("body")[0].click(); \n '+
+            // When an audio alert from a tab is triggered first time from the Worker it may not pe played until the tab is activated
+            // so in order to let know Chrome that this tab may play sounds in the future we play an inaudible btn click sound when 
+            // registering the worker.
+            'let startTimerBtnClickSound = "'+chrome.extension.getURL("/res/sounds/extremly_LV_btnClck.ogg")+'"; \n '+
+            'startTimerBtnClickSound = new Audio(startTimerBtnClickSound); \n '+
+            'startTimerBtnClickSound.click(); \n '+
+            'startTimerBtnClickSound.play(); ',
+                  runAt:"document_end" 
+          }
+          );
+        
         bgP.mapStartTimerQueue.set(tabs[0].id, inputSeconds*1000);
 
         displayAlert('success', "An alert timer has been placed on this tab, alert will triger after "+ inputSeconds +" seconds after you left this tab!");
+
 
       }else{
       displayAlert('error', "An alert timer was already started on this tab!");
@@ -116,7 +138,7 @@ timerStartButon.onclick = function(element) {
 
 timerStopButton.onclick = function() {
   let bgP = chrome.extension.getBackgroundPage();
-  if(bgP.window.extOptions.defaultAlertTime.recurentAlert ){
+  if(bgP.window.extOptions.recurentAlert ){
 
 
   chrome.tabs.query({active: true, currentWindow: true}, function(tabs) {

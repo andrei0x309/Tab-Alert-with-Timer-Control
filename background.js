@@ -4,6 +4,32 @@
 
 'use strict';
 
+// We need to add Worker from blob 
+// most sites don't prevent this but some do using CSP so we will modify the headers to permit us to include our worker
+function isCSPHeader(headerName) {
+  return (headerName === 'CONTENT-SECURITY-POLICY') || (headerName === "X-WEBKIT-CSP")
+}
+// Listens on new request
+chrome.webRequest.onHeadersReceived.addListener((details) => {
+  for (let i = 0; i < details.responseHeaders.length; i += 1) {
+    if (isCSPHeader(details.responseHeaders[i].name.toUpperCase())) {
+      let csp = details.responseHeaders[i].value;
+      // WebWorker for favicon Animation and alert sound
+      csp = csp.replace('worker-src', 'worker-src * \'self\' blob: chrome-extension:');
+       // favicon image from extension
+      csp = csp.replace('img-src', 'img-src * \'self\' blob: chrome-extension:');
+      details.responseHeaders[i].value = csp;
+    }
+  }
+  return { // Return the new HTTP header 
+    responseHeaders: details.responseHeaders,
+  };
+}, {
+  urls: ['<all_urls>']
+}, ['blocking', 'responseHeaders']);
+
+
+
 
 chrome.runtime.onInstalled.addListener(function() {
   
@@ -36,19 +62,6 @@ chrome.runtime.onInstalled.addListener(function() {
     }]);
   });
 });
-
-/*
-(function performance_trick()
-{
-
-  let myAudio = new Audio(chrome.extension.getURL("res/ploop.ogg")); 
-  myAudio.addEventListener('ended', function() {
-      this.currentTime = 0;
-      this.play();
-  }, false);
-  myAudio.play();
-})();
-*/
 
 
 let getStorage = (async () => {
@@ -264,11 +277,14 @@ let getStorage = (async () => {
             audioPartialPath = "res/sounds/default.wav";
             break;
         }
-
-        let alertPath = extPath +  audioPartialPath;
-        let myAudio = new via.Audio(alertPath);
-        myAudio.play();
-
+        try {
+          let alertPath = extPath +  audioPartialPath;
+          let myAudio = new via.Audio(alertPath);
+          myAudio.play();
+        } catch (error) {
+            // Cant play probably beacause somehow there was no prior interaction with the DOM     
+        }
+      
         if(options.audioLoop){
           setTimeout(() => {
             AudioAlertLoop(alertPath);
@@ -317,7 +333,8 @@ let getStorage = (async () => {
         let nodeList = document.getElementsByTagName("link");
         for (var i = 0; i < nodeList.length; i++)
         {
-            if((nodeList[i].getAttribute("rel") == "icon")||(nodeList[i].getAttribute("rel") == "shortcut icon"))
+            let relLink = nodeList[i].getAttribute("rel");
+            if(( relLink === "icon")||( relLink === "shortcut icon") || ( relLink === "alternate icon") || ( relLink === "mask-icon"))
             {
               favicon.push(nodeList[i]);
             }
@@ -330,8 +347,10 @@ let getStorage = (async () => {
       for (var i = 0; i < extFoundFavvIcons.length; i++){
         extFoundFavvIcons[i].parentElement.removeChild(extFoundFavvIcons[i]);
       }
-  
-  
+      
+
+
+
       window.myExWorker = null;
 
       myExWorker = new Worker(URL.createObjectURL(new Blob(["("+ worker_function.toString()+")()"], {type: 'text/javascript'})));
@@ -343,6 +362,10 @@ let getStorage = (async () => {
       // Start the worker
       myExWorker.postMessage({msg:"start", extPath:chrome.extension.getURL("/"), extOptions:window.extTabTimerOptions });
   
+
+     
+
+
   
    }
 
@@ -356,12 +379,11 @@ var alertTab = function(tabid, bgWorker){
         //{code: 'document.body.style.backgroundColor = "' + color + '";'}
     
         { code: 'window.extTabTimerOptions = ' + JSON.stringify(window.extOptions) + ';'+
-                '('+ bgWorker.toString() + ')();',
-                //'console.log(getFavicon()); '+   
-                //'getFavicon(); ',
-                runAt:"document_end" 
-        }
-        );
+        '('+ bgWorker.toString() + ')();',
+        //'console.log(getFavicon()); '+   
+        //'getFavicon(); ',
+        runAt:"document_end" 
+        });
     
     });
   
@@ -461,7 +483,6 @@ var alertTab = function(tabid, bgWorker){
       tabTimer.stop();
       mapTabswithTimer.delete(tab.tabId);
       removeAlert(tab.tabId);
-      console.log(tabTimer.getInitialDelay());
       if(window.extOptions.recurentAlert){
         mapStartTimerQueue.set(tab.tabId, tabTimer.getInitialDelay());
       }
