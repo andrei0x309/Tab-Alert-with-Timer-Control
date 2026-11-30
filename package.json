@@ -1,7 +1,7 @@
 {
   "name": "tab-alert-with-timer-control",
   "private": true,
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Browser extension for setting timer alerts on any tab you open, useful if you want to return to a tab after a specific number of seconds.",
   "type": "module",
   "packageManager": "bun@1.4.3",
