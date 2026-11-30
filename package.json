@@ -1,0 +1,37 @@
+{
+  "name": "tab-alert-with-timer-control",
+  "private": true,
+  "version": "2.0.0",
+  "description": "Browser extension for setting timer alerts on any tab you open, useful if you want to return to a tab after a specific number of seconds.",
+  "type": "module",
+  "packageManager": "bun@1.4.3",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && bun scripts/copy-static.ts",
+    "check": "biome check .",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "test": "bun test",
+    "typecheck": "svelte-check --tsconfig ./tsconfig.json",
+    "ext:post-build": "bun run ./release-scripts/post-build.ts",
+    "ext:build:firefox": "bun run build && bun run ./release-scripts/post-build.ts firefox",
+    "ext:source": "bun run ./release-scripts/create-source-archive.ts",
+    "ext:zip": "bun run build && bun run ./release-scripts/create-release.ts --no-github",
+    "ext:release": "bun run ./release-scripts/version-release.ts",
+    "ext:publish": "bun run build && bun run ext:release && bun run ./release-scripts/create-release.ts",
+    "ext:publish:only": "bun run build && bun run ./release-scripts/create-release.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.9",
+    "@crxjs/vite-plugin": "^3.0.0",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "@types/bun": "^1.4.5",
+    "@types/chrome": "^0.3.8",
+    "@types/node": "^26.6.10",
+    "archiver": "^8.0.0",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.8",
+    "typescript": "~6",
+    "vite": "^8.3.8"
+  }
+}

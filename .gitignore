@@ -1,4 +1,10 @@
 /.project
 /manifest-s.json
 /scrap/
-/.vscode/
+/node_modules/
+/dist/
+
+# extension-release-scripts
+release-scripts/
+/dist-firefox/
+/releases

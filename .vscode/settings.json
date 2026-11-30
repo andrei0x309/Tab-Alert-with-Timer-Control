@@ -1,0 +1,9 @@
+// .vscode/settings.json in workspace
+{
+  "editor.codeActionsOnSave": {
+    "source.fixAll.biome": "always"
+  },
+  "files.associations": {
+    "*manifest.json": "jsonc"
+  }
+}
