@@ -86,7 +86,7 @@ onMount(() => {
   void (async () => {
     const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
     activeTabId = tab?.id ?? null;
-    await refresh();
+    await refresh(true);
     interval = setInterval(() => {
       now = Date.now();
     }, 1000);
